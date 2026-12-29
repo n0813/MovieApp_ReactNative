@@ -2,25 +2,20 @@ import { Tabs } from 'expo-router';
 import { SymbolView } from 'expo-symbols';
 
 import { BrandColors } from '@/constants/branding';
-import { useColorScheme } from '@/hooks/use-color-scheme';
+import { useBrandPalette } from '@/hooks/use-brand-palette';
 
 export default function TabsLayout() {
-  const colorScheme = useColorScheme();
-  const isDark = colorScheme === 'dark';
-  const activeTint = BrandColors.accent;
-  const inactiveTint = isDark ? '#9CA3AF' : '#6B7280';
-  const tabBarBackground = isDark ? '#0A0A0A' : '#FFFFFF';
-  const borderColor = isDark ? '#262626' : '#E5E7EB';
+  const theme = useBrandPalette();
 
   return (
     <Tabs
       screenOptions={{
         headerShown: false,
-        tabBarActiveTintColor: activeTint,
-        tabBarInactiveTintColor: inactiveTint,
+        tabBarActiveTintColor: BrandColors.accent,
+        tabBarInactiveTintColor: theme.textSecondary,
         tabBarStyle: {
-          backgroundColor: tabBarBackground,
-          borderTopColor: borderColor,
+          backgroundColor: theme.background,
+          borderTopColor: theme.border,
         },
         tabBarLabelStyle: {
           fontSize: 12,

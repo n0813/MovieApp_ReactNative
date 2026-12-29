@@ -4,6 +4,23 @@
 @import "tailwindcss/utilities.css";
 @import "nativewind/theme";
 
+@theme {
+  --color-brand-paper: #FBF6EC;
+  --color-brand-card: #FFFFFF;
+  --color-brand-mist: #EFE6D4;
+  --color-brand-line: #EADFC8;
+  --color-brand-ink: #0B1020;
+  --color-brand-muted: #6B6257;
+  --color-brand-navy: #0B1020;
+  --color-brand-navy-soft: #111A33;
+  --color-brand-navy-mist: #18233F;
+  --color-brand-navy-line: #1E2A4A;
+  --color-brand-cream: #FFF8E7;
+  --color-brand-mist-dark: #A8B0C4;
+  --color-brand-rose: #E11D48;
+  --color-brand-gold: #F5C451;
+}
+
 :root {
   --font-display:
     Spline Sans, Inter, ui-sans-serif, system-ui, sans-serif, Apple Color Emoji, Segoe UI Emoji,

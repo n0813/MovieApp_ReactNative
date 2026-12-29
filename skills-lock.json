@@ -1,5 +1,12 @@
 {
   "skills": {
+    "react-native-design": {
+      "commit": "6bd882757248cbe78282d8625b61fec169bf3045",
+      "computedHash": "b2fd6aef0d35018c5d7eba1e5c5a3c538f762d5b0f3e8c84eb16e9b4c8c3a06f",
+      "skillPath": "plugins/ui-design/skills/react-native-design/SKILL.md",
+      "source": "wshobson/agents",
+      "sourceType": "github"
+    },
     "spec": {
       "commit": "0c33d2f4f6bcd7efb21756eea6818e0f3f2d72fb",
       "computedHash": "3b0ca8e8732f4218bddbd200ecdee00a040649a195b2528727d43334a019e48c",
