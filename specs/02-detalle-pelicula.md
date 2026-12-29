@@ -1,6 +1,6 @@
 # SPEC 02 — Detalle de película
 
-> **Estado:** Borrador
+> **Estado:** Aprobado
 > **Depende de:** SPEC 01
 > **Fecha:** 2026-12-28
 > **Objetivo:** Permitir abrir el detalle de una película desde cualquier póster de la pantalla inicial, mostrando su información, reparto en carrusel horizontal, favorito persistente y tráiler.
@@ -128,7 +128,7 @@ Convenciones:
    - Crear `src/components/actor-card.tsx` con foto o placeholder, nombre en negrita y personaje en gris.
    - Renderizar **Actores** solo si hay cast, usando un `FlatList` horizontal con los primeros 15 integrantes y `showsHorizontalScrollIndicator={false}`.
    - Implementar carga con `ActivityIndicator` y error con mensaje y botón **Reintentar** que llama a `refetch`, manteniendo el botón atrás disponible.
-   - Verificación: abrir el detalle de una película como *IntensaMente 2* y comprobar imagen, títulos, géneros, historia, presupuesto y carrusel de actores.
+   - Verificación: abrir el detalle de una película como _IntensaMente 2_ y comprobar imagen, títulos, géneros, historia, presupuesto y carrusel de actores.
 
 5. **Favoritos y tráiler**
    - Conectar el corazón con `use-favorite` para alternar entre estado lleno/vacío, con `accessibilityLabel` adecuado y sin navegar.
@@ -144,25 +144,25 @@ Convenciones:
 
 ## Acceptance criteria
 
-- [ ] `npx @expo/agent-cli typecheck` termina sin errores.
-- [ ] `npx @expo/agent-cli lint` termina sin errores.
-- [ ] Tocar un póster de cualquiera de las cuatro filas abre `/movie/[id]` con el `id` correcto.
-- [ ] El botón atrás del detalle regresa a la pantalla anterior o a la home si no hay historial.
-- [ ] La cabecera muestra el póster de la película a ancho completo con esquinas inferiores redondeadas; si no hay póster muestra placeholder sin romper la pantalla.
-- [ ] El detalle muestra `original_title` cuando existe y es distinto de `title`, el título localizado, `vote_average` con 3 decimales y los géneros separados por coma.
-- [ ] La sección **Historia** muestra `overview` o el texto `Sin sinopsis disponible.` cuando está vacío.
-- [ ] La sección **Presupuesto** se muestra solo con `budget > 0` y con formato tipo `$200,000,000.00`; se oculta si es 0 o nulo.
-- [ ] La sección **Actores** se muestra solo si hay cast y presenta un carrusel horizontal con los primeros 15 actores.
-- [ ] Cada tarjeta de actor muestra foto o placeholder, nombre y personaje; tocar una tarjeta no navega.
-- [ ] La pantalla de detalle hace scroll vertical y el carrusel de actores hace scroll horizontal.
-- [ ] El corazón de favorito cambia de estado al tocarlo y el estado persiste tras recargar o reabrir la app.
-- [ ] El botón **Ver tráiler** abre el primer tráiler de YouTube en el navegador y se oculta si no existe un video de YouTube.
-- [ ] La petición de detalle usa `language=es-ES` y `append_to_response=credits,videos`; la API key solo proviene de variables de entorno.
-- [ ] Mientras carga el detalle se muestra un indicador de carga.
-- [ ] Si falla la API o el `id` es inválido, se muestra un mensaje de error y el botón **Reintentar** vuelve a ejecutar la petición.
-- [ ] La pantalla respeta el modo claro y oscuro automático.
-- [ ] La pantalla inicial mantiene sus cuatro secciones y sigue cargando datos sin regresiones.
-- [ ] Los favoritos se guardan en AsyncStorage bajo `favorite_movie_ids:v1` y un valor vacío o corrupto se interpreta como lista vacía.
+- [x] `npx @expo/agent-cli typecheck` termina sin errores.
+- [x] `npx @expo/agent-cli lint` termina sin errores.
+- [x] Tocar un póster de cualquiera de las cuatro filas abre `/movie/[id]` con el `id` correcto.
+- [x] El botón atrás del detalle regresa a la pantalla anterior o a la home si no hay historial.
+- [x] La cabecera muestra el póster de la película a ancho completo con esquinas inferiores redondeadas; si no hay póster muestra placeholder sin romper la pantalla.
+- [x] El detalle muestra `original_title` cuando existe y es distinto de `title`, el título localizado, `vote_average` con 3 decimales y los géneros separados por coma.
+- [x] La sección **Historia** muestra `overview` o el texto `Sin sinopsis disponible.` cuando está vacío.
+- [x] La sección **Presupuesto** se muestra solo con `budget > 0` y con formato tipo `$200,000,000.00`; se oculta si es 0 o nulo.
+- [x] La sección **Actores** se muestra solo si hay cast y presenta un carrusel horizontal con los primeros 15 actores.
+- [x] Cada tarjeta de actor muestra foto o placeholder, nombre y personaje; tocar una tarjeta no navega.
+- [x] La pantalla de detalle hace scroll vertical y el carrusel de actores hace scroll horizontal.
+- [x] El corazón de favorito cambia de estado al tocarlo y el estado persiste tras recargar o reabrir la app.
+- [x] El botón **Ver tráiler** abre el primer tráiler de YouTube en el navegador y se oculta si no existe un video de YouTube.
+- [x] La petición de detalle usa `language=es-ES` y `append_to_response=credits,videos`; la API key solo proviene de variables de entorno.
+- [x] Mientras carga el detalle se muestra un indicador de carga.
+- [x] Si falla la API o el `id` es inválido, se muestra un mensaje de error y el botón **Reintentar** vuelve a ejecutar la petición.
+- [x] La pantalla respeta el modo claro y oscuro automático.
+- [x] La pantalla inicial mantiene sus cuatro secciones y sigue cargando datos sin regresiones.
+- [x] Los favoritos se guardan en AsyncStorage bajo `favorite_movie_ids:v1` y un valor vacío o corrupto se interpreta como lista vacía.
 
 ## Decisions
 
@@ -183,15 +183,15 @@ Convenciones:
 
 ## Risks
 
-| Riesgo | Mitigación |
-| --- | --- |
+| Riesgo                                                                   | Mitigación                                                                                                                       |
+| ------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------- |
 | `@react-native-async-storage/async-storage` no es compatible con Expo Go | Verificar con `npx @expo/agent-cli status` después de instalar y, si requiere development build, documentarlo antes de continuar |
-| El `id` de la ruta es inválido o la película no existe | Validar que sea entero positivo y mostrar estado de error con botón atrás y **Reintentar** |
-| TMDB devuelve `poster_path`, `profile_path` o `videos` vacíos | Placeholder visual para imágenes y ocultar el botón de tráiler cuando no exista video de YouTube |
-| `budget` en cero o sin géneros | Ocultar **Presupuesto** y omitir géneros sin dejar separadores sueltos |
-| Favoritos corruptos o formato futuro distinto | Parsear con validación y usar `[]` como fallback; mantener clave versionada `favorite_movie_ids:v1` |
-| `Intl.NumberFormat` con locale distinto en algún dispositivo | El formato se construye explícitamente con locale `en-US` y moneda `USD`; verificar en iOS/Android |
-| El carrusel de actores degrada el rendimiento con mucho reparto | Limitar a 15 elementos y usar `expo-image` con cache |
+| El `id` de la ruta es inválido o la película no existe                   | Validar que sea entero positivo y mostrar estado de error con botón atrás y **Reintentar**                                       |
+| TMDB devuelve `poster_path`, `profile_path` o `videos` vacíos            | Placeholder visual para imágenes y ocultar el botón de tráiler cuando no exista video de YouTube                                 |
+| `budget` en cero o sin géneros                                           | Ocultar **Presupuesto** y omitir géneros sin dejar separadores sueltos                                                           |
+| Favoritos corruptos o formato futuro distinto                            | Parsear con validación y usar `[]` como fallback; mantener clave versionada `favorite_movie_ids:v1`                              |
+| `Intl.NumberFormat` con locale distinto en algún dispositivo             | El formato se construye explícitamente con locale `en-US` y moneda `USD`; verificar en iOS/Android                               |
+| El carrusel de actores degrada el rendimiento con mucho reparto          | Limitar a 15 elementos y usar `expo-image` con cache                                                                             |
 
 ## What is **not** in this spec
 

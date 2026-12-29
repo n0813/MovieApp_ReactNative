@@ -1,9 +1,19 @@
-import type { Movie, MovieEndpoint, MovieListResponse } from '@/types/movie';
+import type {
+  Movie,
+  MovieDetails,
+  MovieEndpoint,
+  MovieListResponse,
+} from '@/types/movie';
 
 const LANGUAGE = 'es-ES';
 const PAGE = 1;
 
-export async function fetchMovieList(endpoint: MovieEndpoint, signal?: AbortSignal): Promise<Movie[]> {
+interface TmdbConfig {
+  baseUrl: string;
+  apiKey: string;
+}
+
+function getTmdbConfig(): TmdbConfig {
   const baseUrl = process.env.EXPO_PUBLIC_MOVIE_DB_URL;
   const apiKey = process.env.EXPO_PUBLIC_MOVIE_DB_KEY;
 
@@ -13,22 +23,31 @@ export async function fetchMovieList(endpoint: MovieEndpoint, signal?: AbortSign
     );
   }
 
+  return { baseUrl, apiKey };
+}
+
+async function createTmdbError(response: Response): Promise<Error> {
+  let detail = '';
+
+  try {
+    const body = (await response.json()) as { status_message?: string };
+    if (body.status_message) {
+      detail = `: ${body.status_message}`;
+    }
+  } catch {
+    // Ignore JSON parsing errors and keep the generic status message.
+  }
+
+  return new Error(`Error al consultar TMDB (${response.status})${detail}`);
+}
+
+export async function fetchMovieList(endpoint: MovieEndpoint, signal?: AbortSignal): Promise<Movie[]> {
+  const { baseUrl, apiKey } = getTmdbConfig();
   const url = `${baseUrl}/${endpoint}?api_key=${encodeURIComponent(apiKey)}&language=${LANGUAGE}&page=${PAGE}`;
   const response = await fetch(url, { signal });
 
   if (!response.ok) {
-    let detail = '';
-
-    try {
-      const body = (await response.json()) as { status_message?: string };
-      if (body.status_message) {
-        detail = `: ${body.status_message}`;
-      }
-    } catch {
-      // Ignore JSON parsing errors and keep the generic status message.
-    }
-
-    throw new Error(`Error al consultar TMDB (${response.status})${detail}`);
+    throw await createTmdbError(response);
   }
 
   const data = (await response.json()) as MovieListResponse;
@@ -38,4 +57,25 @@ export async function fetchMovieList(endpoint: MovieEndpoint, signal?: AbortSign
   }
 
   return data.results;
+}
+
+export async function fetchMovieDetails(
+  movieId: number,
+  signal?: AbortSignal
+): Promise<MovieDetails> {
+  const { baseUrl, apiKey } = getTmdbConfig();
+  const url = `${baseUrl}/${movieId}?api_key=${encodeURIComponent(apiKey)}&language=${LANGUAGE}&append_to_response=credits,videos`;
+  const response = await fetch(url, { signal });
+
+  if (!response.ok) {
+    throw await createTmdbError(response);
+  }
+
+  const data = (await response.json()) as MovieDetails;
+
+  if (!data || typeof data !== 'object' || typeof data.id !== 'number') {
+    throw new Error('Respuesta inválida de TMDB.');
+  }
+
+  return data;
 }

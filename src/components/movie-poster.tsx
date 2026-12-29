@@ -1,6 +1,7 @@
 import { Image } from 'expo-image';
+import { router } from 'expo-router';
 import { useState } from 'react';
-import { Text, View } from 'react-native';
+import { Pressable, Text, View } from 'react-native';
 
 import type { Movie } from '@/types/movie';
 
@@ -22,11 +23,16 @@ export function MoviePoster({ movie, variant = 'regular' }: MoviePosterProps) {
   const fallbackTextClassName =
     variant === 'large' ? 'text-sm font-medium' : 'text-xs font-medium';
 
+  const openMovie = () => {
+    router.push({ pathname: '/movie/[id]', params: { id: String(movie.id) } });
+  };
+
   return (
-    <View
-      accessible
+    <Pressable
+      accessibilityRole="button"
       accessibilityLabel={movie.title}
-      className={`overflow-hidden bg-neutral-200 dark:bg-neutral-800 ${sizeClassName}`}>
+      onPress={openMovie}
+      className={`overflow-hidden bg-neutral-200 active:opacity-80 dark:bg-neutral-800 ${sizeClassName}`}>
       {showFallback ? (
         <View className="flex-1 items-center justify-center p-2">
           <Text
@@ -45,6 +51,6 @@ export function MoviePoster({ movie, variant = 'regular' }: MoviePosterProps) {
           onError={() => setImageFailed(true)}
         />
       )}
-    </View>
+    </Pressable>
   );
 }
