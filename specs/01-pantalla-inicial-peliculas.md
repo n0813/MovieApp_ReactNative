@@ -128,18 +128,18 @@ Convenciones:
 
 ## Acceptance criteria
 
-- [ ] `npx @expo/agent-cli typecheck` termina sin errores.
-- [ ] `npx @expo/agent-cli lint` termina sin errores.
-- [ ] La app abre en `/` y muestra el encabezado **Movie App**.
-- [ ] La fila superior muestra pósters grandes de `now_playing`, sin título de sección.
-- [ ] Se muestran las secciones **Populares**, **Mejor calificadas** y **Próximamente en cines** con datos de `popular`, `top_rated` y `upcoming`.
-- [ ] Cada fila se desplaza horizontalmente y la pantalla completa se desplaza verticalmente.
-- [ ] Mientras las peticiones están pendientes se muestra un indicador de carga.
-- [ ] Si falla la API o falta una variable de entorno, se muestra un mensaje de error y el botón **Reintentar** vuelve a ejecutar las peticiones.
-- [ ] Las peticiones usan `language=es-ES` y `page=1`; no hay paginación.
-- [ ] Una película con `poster_path` nulo muestra el placeholder sin romper la pantalla.
-- [ ] La interfaz cambia entre claro y oscuro según la apariencia del sistema.
-- [ ] Tocar un póster no navega ni ejecuta acciones.
+- [x] `npx @expo/agent-cli typecheck` termina sin errores.
+- [x] `npx @expo/agent-cli lint` termina sin errores.
+- [x] La app abre en `/` y muestra el encabezado **Movie App**.
+- [x] La fila superior muestra pósters grandes de `now_playing`, sin título de sección.
+- [x] Se muestran las secciones **Populares**, **Mejor calificadas** y **Próximamente en cines** con datos de `popular`, `top_rated` y `upcoming`.
+- [x] Cada fila se desplaza horizontalmente y la pantalla completa se desplaza verticalmente.
+- [x] Mientras las peticiones están pendientes se muestra un indicador de carga.
+- [x] Si falla la API o falta una variable de entorno, se muestra un mensaje de error y el botón **Reintentar** vuelve a ejecutar las peticiones.
+- [x] Las peticiones usan `language=es-ES` y `page=1`; no hay paginación.
+- [x] Una película con `poster_path` nulo muestra el placeholder sin romper la pantalla.
+- [x] La interfaz cambia entre claro y oscuro según la apariencia del sistema.
+- [x] Tocar un póster no navega ni ejecuta acciones.
 - [ ] `.env` está en `.gitignore` y la API key no aparece en el código fuente.
 
 ## Decisions
