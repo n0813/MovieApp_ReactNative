@@ -2,6 +2,7 @@ import { ActivityIndicator, Pressable, ScrollView, Text, View } from 'react-nati
 import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { MovieSection } from '@/components/movie-section';
+import { APP_NAME } from '@/constants/branding';
 import { useColorScheme } from '@/hooks/use-color-scheme';
 import { useHomeMovies } from '@/hooks/use-home-movies';
 
@@ -18,7 +19,7 @@ export default function HomeScreen() {
       {isLoading ? (
         <View className="flex-1">
           <Text className="px-4 pb-2 pt-3 text-4xl font-bold text-black dark:text-white">
-            Movie App
+            {APP_NAME}
           </Text>
           <View className="flex-1 items-center justify-center">
             <ActivityIndicator size="large" color={activityColor} />
@@ -27,7 +28,7 @@ export default function HomeScreen() {
       ) : error ? (
         <View className="flex-1">
           <Text className="px-4 pb-2 pt-3 text-4xl font-bold text-black dark:text-white">
-            Movie App
+            {APP_NAME}
           </Text>
           <View className="flex-1 items-center justify-center px-6">
             <Text className="mb-4 text-center text-base text-neutral-700 dark:text-neutral-300">
@@ -48,7 +49,7 @@ export default function HomeScreen() {
           showsVerticalScrollIndicator={false}
           contentContainerStyle={{ paddingBottom: insets.bottom + 24 }}>
           <Text className="px-4 pb-2 pt-3 text-4xl font-bold text-black dark:text-white">
-            Movie App
+            {APP_NAME}
           </Text>
           <MovieSection movies={movies.nowPlaying} variant="large" />
           <MovieSection title="Populares" movies={movies.popular} />

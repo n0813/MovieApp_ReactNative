@@ -74,3 +74,16 @@ export interface UseMovieDetailsResult {
   error: string | null;
   refetch: () => void;
 }
+
+export interface FavoriteMovieRow {
+  movie: MovieDetails;
+  isRemoving?: boolean;
+}
+
+export interface UseFavoriteMoviesResult {
+  movies: MovieDetails[];
+  isLoading: boolean;
+  error: string | null;
+  refetch: () => void;
+  removeFavorite: (movieId: number) => Promise<void>;
+}

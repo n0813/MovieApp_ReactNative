@@ -12,6 +12,7 @@ import {
   View,
 } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import Animated, { FadeIn, FadeInDown } from 'react-native-reanimated';
 
 import { ActorCard } from '@/components/actor-card';
 import { useColorScheme } from '@/hooks/use-color-scheme';
@@ -140,57 +141,60 @@ export default function MovieDetailScreen() {
       className="flex-1 bg-[#F5F5F5] dark:bg-neutral-950"
       showsVerticalScrollIndicator={false}
       contentContainerStyle={{ paddingBottom: insets.bottom + 24 }}>
-      <View className="relative">
-        <View
-          style={{ aspectRatio: 4 / 5 }}
-          className="w-full overflow-hidden rounded-b-3xl bg-neutral-200 dark:bg-neutral-800">
-          {showHeroFallback ? (
-            <View className="flex-1 items-center justify-center px-6">
-              <Text className="text-center text-xl font-semibold text-neutral-600 dark:text-neutral-300">
-                {movie.title}
-              </Text>
-            </View>
-          ) : (
-            <Image
-              source={{ uri: heroUri }}
-              style={{ width: '100%', height: '100%' }}
-              contentFit="cover"
-              transition={200}
-              accessibilityLabel={movie.title}
-              onError={() => setHeroFailed(true)}
-            />
-          )}
-        </View>
+      <Animated.View entering={FadeIn.duration(320)}>
+        <View className="relative">
+          <View
+            style={{ aspectRatio: 4 / 5 }}
+            className="w-full overflow-hidden rounded-b-3xl bg-neutral-200 dark:bg-neutral-800">
+            {showHeroFallback ? (
+              <View className="flex-1 items-center justify-center px-6">
+                <Text className="text-center text-xl font-semibold text-neutral-600 dark:text-neutral-300">
+                  {movie.title}
+                </Text>
+              </View>
+            ) : (
+              <Image
+                source={{ uri: heroUri }}
+                style={{ width: '100%', height: '100%' }}
+                contentFit="cover"
+                transition={200}
+                accessibilityLabel={movie.title}
+                onError={() => setHeroFailed(true)}
+              />
+            )}
+          </View>
 
-        <View
-          className="absolute left-0 right-0 flex-row items-center justify-between px-4"
-          style={{ top: insets.top + 8 }}>
-          <BackButton onPress={handleBack} />
-          <Pressable
-            accessibilityRole="button"
-            accessibilityLabel={
-              isFavorite ? 'Quitar de favoritos' : 'Agregar a favoritos'
-            }
-            accessibilityState={{ selected: isFavorite }}
-            disabled={isFavoriteLoading}
-            onPress={() => {
-              void toggleFavorite();
-            }}
-            className="h-11 w-11 items-center justify-center rounded-full bg-black/35 active:opacity-70">
-            <SymbolView
-              name={{
-                ios: isFavorite ? 'heart.fill' : 'heart',
-                android: isFavorite ? 'favorite' : 'favorite_border',
-                web: isFavorite ? 'favorite' : 'favorite_border',
+          <View
+            className="absolute left-0 right-0 flex-row items-center justify-between px-4"
+            style={{ top: insets.top + 8 }}>
+            <BackButton onPress={handleBack} />
+            <Pressable
+              accessibilityRole="button"
+              accessibilityLabel={
+                isFavorite ? 'Quitar de favoritos' : 'Agregar a favoritos'
+              }
+              accessibilityState={{ selected: isFavorite }}
+              disabled={isFavoriteLoading}
+              onPress={() => {
+                void toggleFavorite();
               }}
-              tintColor={isFavorite ? '#f43f5e' : '#ffffff'}
-              size={24}
-            />
-          </Pressable>
+              className="h-11 w-11 items-center justify-center rounded-full bg-black/35 active:opacity-70">
+              <SymbolView
+                name={{
+                  ios: isFavorite ? 'heart.fill' : 'heart',
+                  android: isFavorite ? 'favorite' : 'favorite_border',
+                  web: isFavorite ? 'favorite' : 'favorite_border',
+                }}
+                tintColor={isFavorite ? '#f43f5e' : '#ffffff'}
+                size={24}
+              />
+            </Pressable>
+          </View>
         </View>
-      </View>
+      </Animated.View>
 
-      <View className="px-4 pt-4">
+      <Animated.View entering={FadeInDown.duration(320).delay(100)}>
+        <View className="px-4 pt-4">
         {movie.original_title && movie.original_title !== movie.title ? (
           <Text className="mb-1 text-base text-neutral-500 dark:text-neutral-300">
             {movie.original_title}
@@ -228,22 +232,25 @@ export default function MovieDetailScreen() {
             </Text>
           </>
         ) : null}
-      </View>
+        </View>
+      </Animated.View>
 
       {cast.length > 0 ? (
-        <View className="mt-8">
-          <Text className="mb-3 px-4 text-2xl font-bold text-black dark:text-white">
-            Actores
-          </Text>
-          <FlatList
-            horizontal
-            data={cast}
-            keyExtractor={(item) => String(item.id)}
-            renderItem={({ item }) => <ActorCard actor={item} />}
-            showsHorizontalScrollIndicator={false}
-            contentContainerStyle={{ paddingHorizontal: 16, gap: 16 }}
-          />
-        </View>
+        <Animated.View entering={FadeInDown.duration(320).delay(180)}>
+          <View className="mt-8">
+            <Text className="mb-3 px-4 text-2xl font-bold text-black dark:text-white">
+              Actores
+            </Text>
+            <FlatList
+              horizontal
+              data={cast}
+              keyExtractor={(item) => String(item.id)}
+              renderItem={({ item }) => <ActorCard actor={item} />}
+              showsHorizontalScrollIndicator={false}
+              contentContainerStyle={{ paddingHorizontal: 16, gap: 16 }}
+            />
+          </View>
+        </Animated.View>
       ) : null}
     </ScrollView>
   );
